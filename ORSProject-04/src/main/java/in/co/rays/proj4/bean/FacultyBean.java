@@ -1,9 +1,10 @@
 package in.co.rays.proj4.bean;
 
+import java.sql.ResultSet;
 import java.util.Date;
 
 public class FacultyBean extends BaseBean {
-	
+
 	private long collegeId;
 	private String collegeName;
 
@@ -90,6 +91,27 @@ public class FacultyBean extends BaseBean {
 	@Override
 	public String getValue() {
 		return null;
+	}
+
+	@Override
+	public void setResultset(ResultSet rs) {
+
+		try {
+			setCollegeId(rs.getLong("id"));
+			setCollegeName(rs.getString("college_name"));
+			setFirstName(rs.getString("first_name"));
+			setLastName(rs.getString("last_name"));
+			setEmail(rs.getString("email"));
+			setMobileNo(rs.getString("mobile_no"));
+			setAddress(rs.getString("address"));
+			setGender(rs.getString("gender"));
+			setDob(rs.getDate("date_of_birth"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		super.setResultset(rs);
 	}
 
 }

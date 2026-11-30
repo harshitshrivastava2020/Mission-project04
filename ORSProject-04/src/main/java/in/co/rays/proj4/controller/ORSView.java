@@ -51,7 +51,7 @@ public interface ORSView {
 	public String COURSE_CTL = APP_CONTEXT + "/CourseCtl";
 	public String COURSE_LIST_CTL = APP_CONTEXT + "/CourseListCtl";
 	public String SUBJECT_CTL = APP_CONTEXT + "/SubjectCtl";
-	public String SUBJECT_LIST_CTL = APP_CONTEXT + "/ctl/SubjectListCtl";
+	public String SUBJECT_LIST_CTL = APP_CONTEXT + "/SubjectListCtl";
 	public String USER_REGISTRATION_CTL = APP_CONTEXT + "/UserRegistrationCtl";
 	public String LOGIN_CTL = APP_CONTEXT + "/LoginCtl";
 	public String WELCOME_CTL = APP_CONTEXT + "/WelcomeCtl";

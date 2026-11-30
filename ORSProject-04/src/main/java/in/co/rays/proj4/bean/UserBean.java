@@ -1,5 +1,6 @@
 package in.co.rays.proj4.bean;
 
+import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.util.Date;
 
@@ -137,6 +138,30 @@ public class UserBean extends BaseBean {
 	@Override
 	public String getValue() {
 		return null;
+	}
+	
+	@Override
+	public void setResultset(ResultSet rs) {
+
+		try {
+			setFirstName(rs.getString("FIRST_NAME"));
+			setLastName(rs.getString("LAST_NAME"));
+			setLogin(rs.getString("LOGIN"));
+			setPassword(rs.getString("PASSWORD"));
+			setDob(rs.getTimestamp("DOB"));
+			setMobileNo(rs.getString("MOBILE_NO"));
+			setRoleId(rs.getLong("ROLE_ID"));
+			setUnSuccessfulLogin(rs.getInt("UNSUCCESSFUL_LOGIN"));
+			setGender(rs.getString("GENDER"));
+			setLastLogin(rs.getTimestamp("LAST_LOGIN"));
+			setLock(rs.getString("USER_LOCK"));
+			setRegisteredIP(rs.getString("REGISTERED_IP"));
+			setLastLoginIP(rs.getString("LAST_LOGIN_IP"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		super.setResultset(rs);
 	}
 
 }

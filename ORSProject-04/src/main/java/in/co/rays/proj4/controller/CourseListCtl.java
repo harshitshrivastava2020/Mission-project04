@@ -10,12 +10,19 @@ public class CourseListCtl extends BaseListCtl<CourseBean, CourseModel> {
 
 	@Override
 	public CourseBean populateBean(HttpServletRequest request) {
-		return super.populateBean(request);
+
+		CourseBean bean = new CourseBean();
+
+		bean.setName(request.getParameter("name"));
+		bean.setDescription(request.getParameter("description"));
+		bean.setDuration(request.getParameter("duration"));
+
+		return bean;
 	}
 
 	@Override
-	public String getView() {
-		return ORSView.COURSE_LIST_CTL;
+	protected String getView() {
+		return ORSView.COURSE_LIST_VIEW;
 	}
 
 	@Override

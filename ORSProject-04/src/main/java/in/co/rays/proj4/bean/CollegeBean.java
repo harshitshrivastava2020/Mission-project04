@@ -1,5 +1,7 @@
 package in.co.rays.proj4.bean;
 
+import java.sql.ResultSet;
+
 public class CollegeBean extends BaseBean {
 	
 	private String name;
@@ -51,6 +53,20 @@ public class CollegeBean extends BaseBean {
 	@Override
 	public String getValue() {
 		return null;
+	}
+	
+	@Override
+	public void setResultset(ResultSet rs) {
+		try {
+			this.setName(rs.getString("name"));
+			this.setAddress(rs.getString("address"));
+			this.setState(rs.getString("state"));
+			this.setCity(rs.getString("city"));
+			this.setPhoneNo(rs.getString("phone_no"));
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		super.setResultset(rs);
 	}
 	
 

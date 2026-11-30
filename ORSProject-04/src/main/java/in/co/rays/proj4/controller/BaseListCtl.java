@@ -16,17 +16,19 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		
+
 		M model = getModel();
 		B bean = populateBean(request);
 		int pageNo = 1;
 		int pageSize = 5;
-		
+
 		List<B> list = model.search(bean, pageNo, pageSize);
+		List<B> nextList = model.search(bean, pageNo + 1, pageSize);
 		ServletUtility.setPageNo(pageNo, request);
 		ServletUtility.setPageSize(pageSize, request);
 		ServletUtility.setList(list, request);
-		
+		request.setAttribute("nextList", nextList);
+
 		ServletUtility.forward(getView(), request, response);
 
 	}
@@ -34,7 +36,7 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		
+
 		String op = DataUtility.getString(request.getParameter("operation"));
 		int pageNo = DataUtility.getInt(request.getParameter("pageNo"));
 		int pageSize = 5;
@@ -44,15 +46,39 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 
 		pageNo = (pageNo == 0) ? 1 : pageNo;
 
+		if (OP_DELETE.equalsIgnoreCase(op)) {
+			String[] ids = request.getParameterValues("ids");
+
+			if (ids != null && ids.length > 0) {
+				pageNo = 1;
+				for (String id : ids) {
+					model.delete(DataUtility.getInt(id));
+				}
+				ServletUtility.setSuccessMessage("record deleted successfully", request);
+			} else {
+				ServletUtility.setErrorMessage("select at least one record to delete", request);
+			}
+
+		}
+
 		if (OP_SEARCH.equalsIgnoreCase(op)) {
 			pageNo = 1;
 		}
 
+		if (OP_PREVIOUS.equalsIgnoreCase(op)) {
+			pageNo--;
+		}
+		if (OP_NEXT.equalsIgnoreCase(op)) {
+			pageNo++;
+		}
+
 		List<B> list = model.search(bean, pageNo, pageSize);
+		List<B> nextList = model.search(bean, pageNo + 1, pageSize);
 
 		ServletUtility.setList(list, request);
 		ServletUtility.setPageNo(pageNo, request);
 		ServletUtility.setPageSize(pageSize, request);
+		request.setAttribute("nextList", nextList);
 
 		if (list == null || list.size() == 0) {
 			ServletUtility.setErrorMessage("No record found ", request);
