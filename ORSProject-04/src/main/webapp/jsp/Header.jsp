@@ -1,4 +1,5 @@
 
+<%@page import="in.co.rays.proj4.bean.UserBean"%>
 <%@ page import="in.co.rays.proj4.controller.*"%>
 
 <!DOCTYPE html>
@@ -10,7 +11,20 @@
 
 <body>
 
-	<h1>Hello, Guest</h1>
+	<%
+	UserBean userBean = (UserBean) session.getAttribute("user");
+	String roleName = (String) session.getAttribute("role");
+	boolean isLogin = userBean != null;
+	String welcomeMsg = "Hi, ";
+	%>
+
+	<%
+	if (isLogin) {
+	%>
+
+	<h2><%=welcomeMsg + userBean.getFirstName() + "(" + roleName + ")"%></h2>
+
+	<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>">Logout</a> |
 
 	<!-- Role -->
 	<a href="<%=ORSView.ROLE_CTL%>">Add Role</a> |
@@ -43,7 +57,19 @@
 	<!-- User -->
 	<a href="<%=ORSView.USER_CTL%>">Add User</a> |
 	<a href="<%=ORSView.USER_LIST_CTL%>">User List</a> |
+	<%
+	} else {
+	%>
+	
+	<h2>Hii, Guest</h2>
+	
+	<a href="<%=ORSView.LOGIN_CTL%>">Login</a> |
+	<a href="<%=ORSView.USER_REGISTRATION_CTL%>">SignUp</a> |
+	<%
+	}
+	%>
 
+	<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a>
 	<hr>
 
 </body>

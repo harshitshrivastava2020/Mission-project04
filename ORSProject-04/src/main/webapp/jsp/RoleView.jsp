@@ -17,7 +17,7 @@
 
 	<div align="center">
 
-		<h1>Add Role</h1>
+		<h1><%=bean.getId() > 0 ? "Update Role" : "Add Role" %></h1>
 		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 		<form action="<%=ORSView.ROLE_CTL%>" method="post">
@@ -39,7 +39,7 @@
 				<tr>
 					<th></th>
 					<td><input type="submit" name="operation"
-						value="<%=RoleCtl.OP_SAVE%>"></td>
+						value="<%=bean.getId() > 0 ? RoleCtl.OP_UPDATE : RoleCtl.OP_SAVE%>"></td>
 				</tr>
 			</table>
 

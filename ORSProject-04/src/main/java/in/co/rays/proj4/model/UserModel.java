@@ -147,11 +147,20 @@ public class UserModel extends BaseModel<UserBean> {
 		return sql.toString();
 	}
 
-	public UserBean findByLogin(String name) {
+	public UserBean findByLogin(String login) {
 
-		UserBean bean = findByUniqueColumn("name", name);
+		UserBean bean = findByUniqueColumn("login", login);
 
 		return bean;
+	}
+
+	public UserBean authenticate(String login, String password) {
+		UserBean bean = findByLogin(login);
+
+		if (bean != null && bean.getPassword().equals(password)) {
+			return bean;
+		}
+		return null;
 	}
 
 	@Override

@@ -25,8 +25,8 @@
 	<div align="center">
 
 		<h1>Role List</h1>
-		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request) %></h3>
-		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request) %></h3>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.ROLE_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
@@ -52,6 +52,7 @@
 					<th>S No.</th>
 					<th>Name</th>
 					<th>Description</th>
+					<th>Edit</th>
 				</tr>
 				<%
 				while (it.hasNext()) {
@@ -63,6 +64,7 @@
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
+					<td><a href="<%=ORSView.ROLE_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 				<%
 				}
