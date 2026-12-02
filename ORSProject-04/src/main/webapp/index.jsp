@@ -9,7 +9,7 @@
 </head>
 <body>
 	<h1 align="center">
-		<a href="<%=ORSView.ROLE_CTL%>">Online Result System </a>
+		<a href="<%=ORSView.WELCOME_CTL%>">Online Result System </a>
 	</h1>
 </body>
 </html>

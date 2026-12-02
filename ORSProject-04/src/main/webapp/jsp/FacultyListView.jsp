@@ -19,7 +19,6 @@
 	int pageSize = ServletUtility.getPageSize(request);
 	int index = (pageNo - 1) * pageSize + 1;
 	Iterator<FacultyBean> it = list.iterator();
-	List<FacultyBean> nextList = (List<FacultyBean>) request.getAttribute("nextList");
 	%>
 
 	<%@include file="Header.jsp"%>
@@ -72,21 +71,8 @@
 				%>
 
 			</table>
-			<table width="100%">
+			<%@ include file="ListFooter.jsp"%>
 
-				<tr>
-					<td><input type="submit" name="operation"
-						<%=pageNo == 1 ? "disabled" : ""%>
-						value="<%=FacultyListCtl.OP_PREVIOUS%>"></td>
-					<th></th>
-					<td align="right"><input type="submit" name="operation"
-						<%=nextList.size() == 0 ? "disabled" : ""%>
-						value="<%=FacultyListCtl.OP_NEXT%>"></td>
-
-				</tr>
-
-
-			</table>
 
 		</form>
 	</div>

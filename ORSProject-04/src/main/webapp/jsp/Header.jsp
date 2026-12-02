@@ -24,12 +24,15 @@
 
 	<h2><%=welcomeMsg + userBean.getFirstName() + "(" + roleName + ")"%></h2>
 
-	<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>">Logout</a> |
 
 	<!-- Role -->
 	<a href="<%=ORSView.ROLE_CTL%>">Add Role</a> |
 	<a href="<%=ORSView.ROLE_LIST_CTL%>">Role List</a> |
 
+	<!-- User -->
+	<a href="<%=ORSView.USER_CTL%>">Add User</a> |
+	<a href="<%=ORSView.USER_LIST_CTL%>">User List</a> |
+	
 	<!-- College -->
 	<a href="<%=ORSView.COLLEGE_CTL%>">Add College</a> |
 	<a href="<%=ORSView.COLLEGE_LIST_CTL%>">College List</a> |
@@ -54,9 +57,8 @@
 	<a href="<%=ORSView.SUBJECT_CTL%>">Add Subject</a> |
 	<a href="<%=ORSView.SUBJECT_LIST_CTL%>">Subject List</a> |
 
-	<!-- User -->
-	<a href="<%=ORSView.USER_CTL%>">Add User</a> |
-	<a href="<%=ORSView.USER_LIST_CTL%>">User List</a> |
+	
+	<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>">Logout</a> |
 	<%
 	} else {
 	%>
@@ -71,6 +73,7 @@
 
 	<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a>
 	<hr>
+	<%@ include file="Footer.jsp"%>
 
 </body>
 </html>

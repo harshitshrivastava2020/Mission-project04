@@ -14,7 +14,6 @@
 <body>
 	<%
 	List<SubjectBean> list = ServletUtility.getList(request);
-	List<SubjectBean> nextList = (List<SubjectBean>) request.getAttribute("nextList");
 	int pageNo = ServletUtility.getPageNo(request);
 	int pageSize = ServletUtility.getPageSize(request);
 	int index = (pageNo - 1) * pageSize + 1;
@@ -56,22 +55,9 @@
 				}
 				%>
 			</table>
-			<table width="100%">
 
-				<tr>
-					<td><input type="submit" name="operation"
-						<%=pageNo == 1 ? "disabled" : ""%>
-						value="<%=SubjectListCtl.OP_PREVIOUS%>"></td>
-					<th></th>
-					<td align="right"><input type="submit" name="operation"
-						<%=nextList.size() == 0 ? "disabled" : ""%>
-						value="<%=SubjectListCtl.OP_NEXT%>"></td>
-
-				</tr>
-
-
-			</table>
-		</form>
+			<%@ include file="ListFooter.jsp"%>
+			</form>
 	</div>
 	<%@include file="Footer.jsp"%>
 </body>

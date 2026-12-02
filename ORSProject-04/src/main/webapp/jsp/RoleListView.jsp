@@ -17,7 +17,6 @@
 	int pageSize = ServletUtility.getPageSize(request);
 	int index = (pageNo - 1) * pageSize + 1;
 	Iterator<RoleBean> it = list.iterator();
-	List<RoleBean> nextList = (List<RoleBean>) request.getAttribute("nextList");
 	%>
 
 	<%@ include file="Header.jsp"%>
@@ -71,22 +70,12 @@
 				%>
 			</table>
 
-			<table width="100%">
-				<tr>
-					<td><input type="submit" name="operation"
-						<%=pageNo == 1 ? "disabled" : ""%>
-						value="<%=RoleListCtl.OP_PREVIOUS%>"></td>
-					<td align="center"><input type="submit" name="operation"
-						value="<%=RoleListCtl.OP_DELETE%>"></td>
-					<td align="right"><input type="submit" name="operation"
-						<%=nextList.size() == 0 ? "disabled" : ""%>
-						value="<%=RoleListCtl.OP_NEXT%>"></td>
-				</tr>
-
-			</table>
+			<%@ include file="ListFooter.jsp"%>
 
 		</form>
 
 	</div>
+		<%@ include file="Footer.jsp"%>
+	
 </body>
 </html>

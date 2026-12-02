@@ -137,9 +137,9 @@ public class UserBean extends BaseBean {
 
 	@Override
 	public String getValue() {
-		return null;
+		return firstName + " " + LastName;
 	}
-	
+
 	@Override
 	public void setResultset(ResultSet rs) {
 

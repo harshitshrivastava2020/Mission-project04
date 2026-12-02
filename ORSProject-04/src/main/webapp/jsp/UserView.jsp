@@ -1,3 +1,4 @@
+<%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="in.co.rays.proj4.controller.UserCtl"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
@@ -11,15 +12,18 @@
 
 <body>
 
+	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.UserBean"
+		scope="request"></jsp:useBean>
+
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
 
-		<h1>Add User</h1>
-
+		<h1><%=bean.getId() > 0 ? "Update User" : "Add User"%></h1>
 		<h3 style="color: red">
 			<%=ServletUtility.getErrorMessage(request)%>
 		</h3>
+
 
 		<h3 style="color: green">
 			<%=ServletUtility.getSuccessMessage(request)%>
@@ -32,7 +36,7 @@
 				<tr>
 					<th>First Name <span style="color: red">*</span></th>
 					<td>
-						<input type="text" name="firstName"
+						<input type="text" name="firstName" value="<%=DataUtility.getStringData(bean.getFirstName())%>"
 							placeholder="Enter first name">
 					</td>
 					<td style="color: red">
@@ -43,7 +47,7 @@
 				<tr>
 					<th>Last Name <span style="color: red">*</span></th>
 					<td>
-						<input type="text" name="lastName"
+						<input type="text" name="lastName" value="<%=DataUtility.getStringData(bean.getLastName())%>"
 							placeholder="Enter last name">
 					</td>
 					<td style="color: red">
@@ -54,7 +58,7 @@
 				<tr>
 					<th>Login <span style="color: red">*</span></th>
 					<td>
-						<input type="text" name="login"
+						<input type="text" name="login" value="<%=DataUtility.getStringData(bean.getLogin())%>"
 							placeholder="Enter login">
 					</td>
 					<td style="color: red">
@@ -65,7 +69,7 @@
 				<tr>
 					<th>Password <span style="color: red">*</span></th>
 					<td>
-						<input type="password" name="password"
+						<input type="password" name="password" value="<%=DataUtility.getStringData(bean.getPassword())%>"
 							placeholder="Enter password">
 					</td>
 					<td style="color: red">
@@ -76,7 +80,7 @@
 				<tr>
 					<th>Confirm Password <span style="color: red">*</span></th>
 					<td>
-						<input type="password" name="confirmPassword"
+						<input type="password" name="confirmPassword" value="<%=DataUtility.getStringData(bean.getConfirmPassword())%>"
 							placeholder="Confirm password">
 					</td>
 					<td style="color: red">
@@ -87,7 +91,7 @@
 				<tr>
 					<th>Date of Birth <span style="color: red">*</span></th>
 					<td>
-						<input type="date" name="dob">
+						<input type="date" name="dob" value="<%=DataUtility.getDateString(bean.getDob())%>">
 					</td>
 					<td style="color: red">
 						<%=ServletUtility.getErrorMessage("dob", request)%>
@@ -97,7 +101,7 @@
 				<tr>
 					<th>Mobile Number <span style="color: red">*</span></th>
 					<td>
-						<input type="text" name="mobileNo"
+						<input type="text" name="mobileNo" value="<%=DataUtility.getStringData(bean.getMobileNo())%>"
 							placeholder="Enter mobile number">
 					</td>
 					<td style="color: red">
@@ -150,6 +154,7 @@
 		</form>
 
 	</div>
+	<%@ include file="Footer.jsp"%>
 
 </body>
 </html>

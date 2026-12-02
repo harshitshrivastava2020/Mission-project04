@@ -65,7 +65,7 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		
+
 		String op = request.getParameter("operation");
 		HttpSession session = request.getSession();
 
