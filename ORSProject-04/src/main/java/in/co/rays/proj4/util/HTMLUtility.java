@@ -1,6 +1,5 @@
 package in.co.rays.proj4.util;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
@@ -11,22 +10,22 @@ public class HTMLUtility {
 
 	public static String getList(String name, String selectedVal, HashMap<String, String> map) {
 
-		StringBuffer sb = new StringBuffer("<select class='form-control' name='" + name + "'>");
+		StringBuffer sb = new StringBuffer("<select class='form-control' name='" + name + "'>\n");
 
 		Set<String> keys = map.keySet();
 		String val = null;
 
 		boolean select = true;
 		if (select) {
-			sb.append("<option selected value=''>--------------Select Gender---------------</option>");
+			sb.append("<option selected value=''>----------Select Gender----------</option>\n");
 		}
 
 		for (String key : keys) {
 			val = map.get(key);
 			if (key.trim().equals(selectedVal)) {
-				sb.append("<option selected value='" + key + "'>" + val + "</option>");
+				sb.append("<option selected value='" + key + "'>" + val + "</option>\n");
 			} else {
-				sb.append("<option value='" + key + "'>" + val + "</option>");
+				sb.append("<option value='" + key + "'>" + val + "</option>\n");
 			}
 		}
 		sb.append("</select>");
@@ -62,6 +61,18 @@ public class HTMLUtility {
 		System.out.println(sb.toString());
 
 		return sb.toString();
+	}
+	
+	public static void main(String[] args) {
+		
+		HashMap<String, String> map = new HashMap<String, String>();
+		map.put("Male", "Male");
+		map.put("Female", "Female");
+		
+		String str = HTMLUtility.getList("gender", "Male", map);
+		
+		System.out.println(str);
+		
 	}
 
 }

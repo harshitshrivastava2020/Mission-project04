@@ -10,11 +10,6 @@ import jakarta.servlet.http.HttpServletRequest;
 public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 
 	@Override
-	public void preload() {
-		super.preload();
-	}
-
-	@Override
 	public boolean validate(HttpServletRequest request) {
 
 		boolean pass = true;

@@ -52,6 +52,7 @@
 					<th>MobileNo</th>
 					<th>Gender</th>
 					<th>DOB</th>
+					<th>Edit</th>
 
 				</tr>
 
@@ -68,6 +69,7 @@
 					<td><%=bean.getMobileNo()%></td>
 					<td><%=bean.getGender()%></td>
 					<td><%=bean.getDob()%></td>
+					<td><a href="<%=ORSView.USER_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 
 				</tr>
 				<%

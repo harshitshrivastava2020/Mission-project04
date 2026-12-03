@@ -47,6 +47,7 @@
 					<th>Physics</th>
 					<th>Chemistry</th>
 					<th>Maths</th>
+					<th>Edit</th>
 				</tr>
 				<%
 				while (it.hasNext()) {
@@ -59,6 +60,9 @@
 					<th><%=bean.getPhysics()%></th>
 					<th><%=bean.getChemistry()%></th>
 					<th><%=bean.getMaths()%></th>
+					<td><a
+						href="<%=ORSView.MARKSHEET_CTL + "?id=" + bean.getId()%>">Edit</a></td>
+
 				</tr>
 
 				<%

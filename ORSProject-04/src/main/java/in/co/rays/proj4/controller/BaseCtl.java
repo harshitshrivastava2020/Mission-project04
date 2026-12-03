@@ -47,7 +47,7 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 	}
 	
 	// data loaded at the time of HTML page loaded like dropdown-list
-	public void preload() {
+	public void preload(HttpServletRequest request) {
 	}
 	
 	protected BaseBean populateDTO(BaseBean dto, HttpServletRequest request) {
@@ -122,6 +122,8 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 	@Override
 	protected void service(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		
+		preload(request);
 		
 		if(request.getMethod().equalsIgnoreCase("POST")) {
 			if(validate(request) == false) {

@@ -40,6 +40,7 @@
 					<th>Name</th>
 					<th>Description</th>
 					<th>College Id</th>
+					<th>Edit</th>
 				</tr>
 				<%
 				while (it.hasNext()) {
@@ -50,6 +51,8 @@
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
 					<td><%=bean.getCourseId()%></td>
+					<td><a href="<%=ORSView.SUBJECT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
+
 				</tr>
 				<%
 				}
@@ -57,7 +60,7 @@
 			</table>
 
 			<%@ include file="ListFooter.jsp"%>
-			</form>
+		</form>
 	</div>
 	<%@include file="Footer.jsp"%>
 </body>

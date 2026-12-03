@@ -9,10 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 @WebServlet("/ctl/SubjectCtl")
 public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 
-	@Override
-	public void preload() {
-		super.preload();
-	}
 
 	@Override
 	public boolean validate(HttpServletRequest request) {

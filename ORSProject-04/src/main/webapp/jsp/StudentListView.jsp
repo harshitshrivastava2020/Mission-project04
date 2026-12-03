@@ -41,6 +41,7 @@
 					<th>Email</th>
 					<th>Mobile No.</th>
 					<th>Dob</th>
+					<th>Edit</th>
 				</tr>
 				<%
 				while (it.hasNext()) {
@@ -54,6 +55,8 @@
 					<td><%=bean.getEmail()%></td>
 					<td><%=bean.getMobileNo()%></td>
 					<td><%=bean.getDob()%></td>
+					<td><a href="<%=ORSView.STUDENT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
+
 				</tr>
 				<%
 				}

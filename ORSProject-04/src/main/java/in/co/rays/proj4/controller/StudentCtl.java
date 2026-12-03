@@ -11,10 +11,6 @@ import jakarta.servlet.http.HttpServletRequest;
 @WebServlet("/ctl/StudentCtl")
 public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 
-	@Override
-	public void preload() {
-		super.preload();
-	}
 
 	@Override
 	public boolean validate(HttpServletRequest request) {
