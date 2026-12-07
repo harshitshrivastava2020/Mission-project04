@@ -22,6 +22,9 @@
 
 
 	<div align="center">
+			<h1>College List</h1>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.COLLEGE_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
@@ -39,7 +42,9 @@
 			<table width="100%" border="1px">
 
 				<tr>
-
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked = this.checked)">Select
+						all</th>
 					<th>S No.</th>
 					<th>Name</th>
 					<th>Address</th>
@@ -55,6 +60,8 @@
 				%>
 
 				<tr align="center">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getAddress()%></td>

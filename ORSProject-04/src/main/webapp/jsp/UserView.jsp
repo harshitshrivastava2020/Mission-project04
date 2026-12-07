@@ -17,9 +17,8 @@
 <body>
 
 	<%
-	
 	List<RoleBean> roleList = (List<RoleBean>) request.getAttribute("roleList");
-	
+
 	HashMap<String, String> map = new HashMap<String, String>();
 	map.put("Male", "Male");
 	map.put("Female", "Female");
@@ -33,7 +32,7 @@
 
 	<div align="center">
 
-		<h1><%=bean.getId() > 0 ? "Update User" : "Add User"%></h1>
+		<h1><%=bean != null && bean.getId() > 0 ? "Update User" : "Add User"%></h1>
 		<h3 style="color: red">
 			<%=ServletUtility.getErrorMessage(request)%>
 		</h3>
@@ -44,7 +43,8 @@
 		</h3>
 
 		<form action="<%=ORSView.USER_CTL%>" method="post">
-
+			<input type="hidden" name="id"
+				value="<%=DataUtility.getStringData(bean.getId())%>">
 			<table>
 
 				<tr>
@@ -111,7 +111,7 @@
 
 				<tr>
 					<th>Role <span style="color: red">*</span></th>
-					<td><%=HTMLUtility.getList("roleId", DataUtility.getStringData(bean.getRoleId()), roleList) %></td>
+					<td><%=HTMLUtility.getList("roleId", DataUtility.getStringData(bean.getRoleId()), roleList)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("roleId", request)%>
 					</td>
 				</tr>

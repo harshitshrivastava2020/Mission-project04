@@ -124,7 +124,8 @@ public abstract class BaseModel<T extends BaseBean> {
 				bean.setResultset(rs);
 			}
 
-		} catch (SQLException e) {
+		} catch (Exception e) {
+			e.printStackTrace();
 			throw new DatabaseException("Exception : Exception in Find By Unique Column");
 		} finally {
 			JDBCDataSource.closeConnection(conn);

@@ -11,9 +11,9 @@ import in.co.rays.proj4.model.CollegeModel;
 public class TestCollegeModel {
 	public static void main(String[] args) {
 //		testAdd();
-		testUpdate();
+//		testUpdate();
 //		testDelete();
-//		testSearch();
+		testSearch();
 //		testFindByPk();
 	}
 
@@ -22,7 +22,7 @@ public class TestCollegeModel {
 		CollegeBean bean = new CollegeBean();
 		CollegeModel model = new CollegeModel();
 
-		bean.setName("SATI Institute");
+		bean.setName("SATI Institute12");
 		bean.setAddress("Station road");
 		bean.setState("MP");
 		bean.setCity("Vidisha");

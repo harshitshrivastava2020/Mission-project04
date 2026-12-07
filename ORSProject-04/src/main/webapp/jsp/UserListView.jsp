@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<%@page import="java.beans.beancontext.BeanContext"%>
+<%@page import="in.co.rays.proj4.util.DataUtility"%>
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="in.co.rays.proj4.bean.RoleBean"%>
 <%@page import="in.co.rays.proj4.bean.UserBean"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
@@ -23,6 +27,10 @@
 
 
 	<div align="center">
+	
+			<h1>User List</h1>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.USER_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
@@ -33,8 +41,7 @@
 					<td><input type="text" name="firstName" value=""
 						placeholder="search by user name"></td>
 					<th>Login</th>
-					<td><input type="email" name="login" value=""
-						placeholder="search by user login "></td>
+					<td><input type="email" eholder="search by user login "></td>
 
 					<td><input type="submit" name="operation"
 						value="<%=UserListCtl.OP_SEARCH%>"></td>
@@ -44,7 +51,9 @@
 			<table width="100%" border="1px">
 
 				<tr>
-
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked = this.checked)">Select
+						all</th>
 					<th>S No.</th>
 					<th>First Name</th>
 					<th>Last Name</th>
@@ -62,6 +71,8 @@
 				%>
 
 				<tr align="center">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getFirstName()%></td>
 					<td><%=bean.getLastName()%></td>

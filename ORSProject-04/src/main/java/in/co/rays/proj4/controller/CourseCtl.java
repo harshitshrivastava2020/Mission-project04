@@ -2,6 +2,7 @@ package in.co.rays.proj4.controller;
 
 import in.co.rays.proj4.bean.CourseBean;
 import in.co.rays.proj4.model.CourseModel;
+import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -39,6 +40,7 @@ public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
 		bean.setName(request.getParameter("name"));
 		bean.setDescription(request.getParameter("description"));
 		bean.setDuration(request.getParameter("duration"));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 
 		return bean;
 	}

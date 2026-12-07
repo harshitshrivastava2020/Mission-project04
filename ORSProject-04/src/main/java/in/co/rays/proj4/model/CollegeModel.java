@@ -57,7 +57,7 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		if (beanExist != null && beanExist.getId() != bean.getId()) {
 
 			throw new DuplicateRecordException("College is already exist");
-		}		
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
@@ -72,8 +72,10 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 			pstmt.setString(6, bean.getModifiedBy());
 			pstmt.setTimestamp(7, bean.getModifiedDatetime());
 			pstmt.setLong(8, bean.getId());
-			pstmt.executeUpdate();
-
+			int i = pstmt.executeUpdate();
+			conn.commit();
+			System.out.println("Data updated successfully " + i + " row affected");
+			pstmt.close();
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
@@ -86,7 +88,7 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 	public String getWhereClause(CollegeBean bean) {
 		StringBuffer sql = new StringBuffer();
 
-		if(bean!=null) {
+		if (bean != null) {
 			if (bean.getId() > 0) {
 				sql.append(" AND id = " + bean.getId());
 			}
@@ -108,8 +110,7 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		}
 		return sql.toString();
 	}
-	
-	
+
 	public CollegeBean findByName(String name) {
 
 		CollegeBean bean = findByUniqueColumn("name", name);

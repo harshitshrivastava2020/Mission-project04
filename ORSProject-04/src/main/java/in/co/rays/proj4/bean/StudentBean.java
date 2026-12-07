@@ -5,6 +5,14 @@ import java.util.Date;
 
 public class StudentBean extends BaseBean {
 
+	private long collegeId;
+	private String collegeName;
+	private String firstName;
+	private String lastName;
+	private Date dob;
+	private String mobileNo;
+	private String email;
+
 	public String getFirstName() {
 		return firstName;
 	}
@@ -61,17 +69,9 @@ public class StudentBean extends BaseBean {
 		this.collegeName = collegeName;
 	}
 
-	private String firstName;
-	private String lastName;
-	private Date dob;
-	private String mobileNo;
-	private String email;
-	private long collegeId;
-	private String collegeName;
-
 	@Override
 	public String getValue() {
-		return null;
+		return firstName + lastName;
 	}
 
 	@Override

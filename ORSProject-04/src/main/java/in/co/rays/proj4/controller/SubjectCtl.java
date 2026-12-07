@@ -1,7 +1,12 @@
 package in.co.rays.proj4.controller;
 
+import java.util.List;
+
+import in.co.rays.proj4.bean.CourseBean;
 import in.co.rays.proj4.bean.SubjectBean;
+import in.co.rays.proj4.model.CourseModel;
 import in.co.rays.proj4.model.SubjectModel;
+import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.annotation.WebServlet;
@@ -9,6 +14,15 @@ import jakarta.servlet.annotation.WebServlet;
 @WebServlet("/ctl/SubjectCtl")
 public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 
+	@Override
+	public void preload(HttpServletRequest request) {
+		CourseModel cModel = new CourseModel();
+		List<CourseBean> cousreList = cModel.search(null, 0, 0);
+		
+		request.setAttribute("courseList", cousreList);
+				
+
+	}
 
 	@Override
 	public boolean validate(HttpServletRequest request) {
@@ -41,6 +55,8 @@ public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 		bean.setName(request.getParameter("name"));
 		bean.setDescription(request.getParameter("description"));
 		bean.setCourseId(Long.parseLong(request.getParameter("courseId")));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+
 
 		return bean;
 	}

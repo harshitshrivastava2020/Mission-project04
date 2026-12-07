@@ -1,3 +1,7 @@
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="in.co.rays.proj4.bean.CollegeBean"%>
+<%@page import="java.util.List"%>
 <%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.controller.FacultyCtl"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
@@ -10,6 +14,14 @@
 <title>Insert title here</title>
 </head>
 <body>
+<%
+List<CollegeBean> collegeList = (List<CollegeBean>) request.getAttribute("collegeList");
+
+HashMap<String,String> map = new HashMap<String,String>();
+map.put("Male", "Male");
+map.put("Female", "Female");
+map.put("Others", "Others");
+%>
 
 	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.FacultyBean"
 		scope="request"></jsp:useBean>
@@ -23,25 +35,13 @@
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.FACULTY_CTL%>" method="post">
-
+			<input type="hidden" name="id"
+				value="<%=DataUtility.getStringData(bean.getId())%>">
 			<table>
 
 				<tr>
 					<th>College Name<span style="color: red">*</span></th>
-					<td><select name="collegeId">
-							<option value="">-- Select College --</option>
-							<option value="1">Rays Technologies</option>
-							<option value="2">IPS Academy</option>
-							<option value="3">Medicaps University</option>
-							<option value="4">Acropolis Institute</option>
-							<option value="5">IET DAVV</option>
-							<option value="6">SAGE University</option>
-							<option value="7">Prestige Institute</option>
-							<option value="8">Chameli Devi Group</option>
-							<option value="9">Oriental University</option>
-							<option value="10">Malwa Institute</option>
-							<option value="11">Rays Technologies Updated</option>
-					</select></td>
+					<td><%=HTMLUtility.getList("collegeId", DataUtility.getStringData(bean.getCollegeId()), collegeList) %></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("collegeId", request)%>
 					</td>
 				</tr>
@@ -49,7 +49,8 @@
 				<tr>
 
 					<th>FirstName<span style="color: red">*</span></th>
-					<td><input type="text" name="firstName" value="<%=DataUtility.getStringData(bean.getFirstName()) %>"
+					<td><input type="text" name="firstName"
+						value="<%=DataUtility.getStringData(bean.getFirstName())%>"
 						placeholder="enter Faculty firstName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("firstName", request)%></td>
 
@@ -58,7 +59,8 @@
 				<tr>
 
 					<th>LastName<span style="color: red">*</span></th>
-					<td><input type="text" name="lastName" value="<%=DataUtility.getStringData(bean.getLastName()) %>"
+					<td><input type="text" name="lastName"
+						value="<%=DataUtility.getStringData(bean.getLastName())%>"
 						placeholder="enter Faculty lastName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("lastName", request)%></td>
 
@@ -67,7 +69,8 @@
 				<tr>
 
 					<th>Email<span style="color: red">*</span></th>
-					<td><input type="email" name="email" value="<%=DataUtility.getStringData(bean.getEmail()) %>"
+					<td><input type="email" name="email"
+						value="<%=DataUtility.getStringData(bean.getEmail())%>"
 						placeholder="enter Faculty email"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("email", request)%></td>
 
@@ -76,7 +79,8 @@
 				<tr>
 
 					<th>MobileNo<span style="color: red">*</span></th>
-					<td><input type="text" name="mobileNo" value="<%=DataUtility.getStringData(bean.getMobileNo()) %>"
+					<td><input type="text" name="mobileNo"
+						value="<%=DataUtility.getStringData(bean.getMobileNo())%>"
 						placeholder="enter Faculty mobileNo"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("mobileNo", request)%></td>
 
@@ -85,7 +89,8 @@
 				<tr>
 
 					<th>Address<span style="color: red">*</span></th>
-					<td><input type="text" name="address" value="<%=DataUtility.getStringData(bean.getAddress()) %>"
+					<td><input type="text" name="address"
+						value="<%=DataUtility.getStringData(bean.getAddress())%>"
 						placeholder="enter Faculty address"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("address", request)%></td>
 
@@ -93,12 +98,7 @@
 
 				<tr>
 					<th>Gender<span style="color: red">*</span></th>
-					<td><select name="gender">
-							<option value="">-- Select Gender --</option>
-							<option value="Male">Male</option>
-							<option value="Female">Female</option>
-							<option value="Other">Other</option>
-					</select></td>
+					<td><%= HTMLUtility.getList("gender", DataUtility.getStringData(bean.getGender()), map) %></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("gender", request)%>
 					</td>
 				</tr>
@@ -106,7 +106,8 @@
 				<tr>
 
 					<th>DOB<span style="color: red">*</span></th>
-					<td><input type="date" name="dob" value="<%=DataUtility.getDateString(bean.getDob()) %>"
+					<td><input type="date" name="dob"
+						value="<%=DataUtility.getDateString(bean.getDob())%>"
 						placeholder="enter Faculty dob"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("dob", request)%></td>
 

@@ -37,7 +37,7 @@ public final class JDBCDataSource {
 			jdbc = new JDBCDataSource();
 			return jdbc;
 		}
-		return null;
+		return jdbc;
 
 	}
 

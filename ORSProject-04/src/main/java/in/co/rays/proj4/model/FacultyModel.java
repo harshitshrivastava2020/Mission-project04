@@ -34,17 +34,18 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 					.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 			pstmt.setLong(1, nextPK());
 			pstmt.setLong(2, bean.getCollegeId());
-			pstmt.setString(3, bean.getFirstName());
-			pstmt.setString(4, bean.getLastName());
-			pstmt.setString(5, bean.getEmail());
-			pstmt.setString(6, bean.getMobileNo());
-			pstmt.setString(7, bean.getAddress());
-			pstmt.setString(8, bean.getGender());
-			pstmt.setDate(9, new java.sql.Date(bean.getDob().getTime()));
-			pstmt.setString(10, bean.getCreatedBy());
-			pstmt.setString(11, bean.getModifiedBy());
-			pstmt.setTimestamp(12, bean.getCreatedDatetime());
-			pstmt.setTimestamp(13, bean.getModifiedDatetime());
+			pstmt.setString(3, bean.getCollegeName());
+			pstmt.setString(4, bean.getFirstName());
+			pstmt.setString(5, bean.getLastName());
+			pstmt.setString(6, bean.getEmail());
+			pstmt.setString(7, bean.getMobileNo());
+			pstmt.setString(8, bean.getAddress());
+			pstmt.setString(9, bean.getGender());
+			pstmt.setDate(10, new java.sql.Date(bean.getDob().getTime()));
+			pstmt.setString(11, bean.getCreatedBy());
+			pstmt.setString(12, bean.getModifiedBy());
+			pstmt.setTimestamp(13, bean.getCreatedDatetime());
+			pstmt.setTimestamp(14, bean.getModifiedDatetime());
 
 			int i = pstmt.executeUpdate();
 			conn.commit();
@@ -75,20 +76,21 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 			PreparedStatement pstmt = conn.prepareStatement("update " + getTable()
 					+ " set college_id=?, college_name=?, first_name=?, last_name=?, email=?, mobile_no=?, address=?, gender=?, date_of_birth=?, modified_by=?, modified_datetime=? where id=?");
 			pstmt.setLong(1, bean.getCollegeId());
-			pstmt.setString(2, bean.getFirstName());
-			pstmt.setString(3, bean.getLastName());
-			pstmt.setString(4, bean.getEmail());
-			pstmt.setString(5, bean.getMobileNo());
-			pstmt.setString(6, bean.getAddress());
-			pstmt.setString(7, bean.getGender());
-			pstmt.setDate(8, new java.sql.Date(bean.getDob().getTime()));
-			pstmt.setString(9, bean.getModifiedBy());
-			pstmt.setTimestamp(10, bean.getModifiedDatetime());
-			pstmt.setLong(11, bean.getId());
+			pstmt.setString(2, bean.getCollegeName());
+			pstmt.setString(3, bean.getFirstName());
+			pstmt.setString(4, bean.getLastName());
+			pstmt.setString(5, bean.getEmail());
+			pstmt.setString(6, bean.getMobileNo());
+			pstmt.setString(7, bean.getAddress());
+			pstmt.setString(8, bean.getGender());
+			pstmt.setDate(9, new java.sql.Date(bean.getDob().getTime()));
+			pstmt.setString(10, bean.getModifiedBy());
+			pstmt.setTimestamp(11, bean.getModifiedDatetime());
+			pstmt.setLong(12, bean.getId());
 
 			int i = pstmt.executeUpdate();
-			conn.commit();
 			System.out.println("Data updated successfully " + i + " row affected");
+			conn.commit();
 		} catch (SQLException e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
@@ -148,9 +150,9 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 		return sql.toString();
 	}
 
-	public FacultyBean findByEmail(String name) {
+	public FacultyBean findByEmail(String email) {
 
-		FacultyBean bean = findByUniqueColumn("name", name);
+		FacultyBean bean = findByUniqueColumn("email", email);
 
 		return bean;
 	}

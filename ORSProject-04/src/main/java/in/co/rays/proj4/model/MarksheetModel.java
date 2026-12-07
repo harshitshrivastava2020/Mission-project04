@@ -77,8 +77,9 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 			pstmt.setTimestamp(9, bean.getCreatedDatetime());
 			pstmt.setTimestamp(10, bean.getModifiedDatetime());
 			pstmt.setLong(11, bean.getId());
-			pstmt.executeUpdate();
+			int i = pstmt.executeUpdate();
 			conn.commit();
+			System.out.println("Data updated successfully " + i + " row affected");
 			pstmt.close();
 		} catch (Exception e) {
 			e.printStackTrace();

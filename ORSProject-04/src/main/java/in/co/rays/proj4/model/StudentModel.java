@@ -20,7 +20,7 @@ public class StudentModel extends BaseModel<StudentBean> {
 		if (duplicateName != null) {
 			throw new DuplicateRecordException("Email already exists");
 		}
-		
+
 		CollegeModel cmodel = new CollegeModel();
 		CollegeBean cbean = cmodel.findByPk(bean.getCollegeId());
 		bean.setCollegeName(cbean.getName());
@@ -42,6 +42,10 @@ public class StudentModel extends BaseModel<StudentBean> {
 			pstmt.setString(10, bean.getModifiedBy());
 			pstmt.setTimestamp(11, bean.getCreatedDatetime());
 			pstmt.setTimestamp(12, bean.getModifiedDatetime());
+
+			int i = pstmt.executeUpdate();
+			conn.commit();
+			System.out.println("Data inserted successfully " + i + " row affected");
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
@@ -75,8 +79,13 @@ public class StudentModel extends BaseModel<StudentBean> {
 			pstmt.setDate(5, new java.sql.Date(bean.getDob().getTime()));
 			pstmt.setString(6, bean.getMobileNo());
 			pstmt.setString(7, bean.getEmail());
-			pstmt.setLong(8, bean.getId());
+			pstmt.setString(8, bean.getModifiedBy());
+			pstmt.setTimestamp(9, bean.getModifiedDatetime());
+			pstmt.setLong(10, bean.getId());
 			pstmt.executeUpdate();
+			conn.commit();
+			int i = pstmt.executeUpdate();
+			System.out.println("Data updated successfully " + i + " row affected");
 			conn.commit();
 			pstmt.close();
 		} catch (Exception e) {
@@ -116,9 +125,9 @@ public class StudentModel extends BaseModel<StudentBean> {
 		return sql.toString();
 	}
 
-	public StudentBean findByEmail(String name) {
+	public StudentBean findByEmail(String email) {
 
-		StudentBean bean = findByUniqueColumn("name", name);
+		StudentBean bean = findByUniqueColumn("email", email);
 
 		return bean;
 	}

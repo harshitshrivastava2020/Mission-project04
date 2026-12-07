@@ -92,6 +92,8 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 		bean.setMobileNo(request.getParameter("mobileNo"));
 		bean.setRoleId(DataUtility.getLong(request.getParameter("roleId")));
 		bean.setGender(request.getParameter("gender"));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+
 
 		return bean;
 	}

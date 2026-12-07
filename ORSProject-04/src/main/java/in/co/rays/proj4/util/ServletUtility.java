@@ -3,7 +3,7 @@ package in.co.rays.proj4.util;
 import java.io.IOException;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+//import org.apache.log4j.Logger;
 
 import in.co.rays.proj4.bean.BaseBean;
 import in.co.rays.proj4.controller.BaseCtl;
@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 public class ServletUtility {
 
-	private static Logger log = Logger.getLogger(ServletUtility.class);
+//	private static Logger log = Logger.getLogger(ServletUtility.class);
 
 	public static void forward(String page, HttpServletRequest request, HttpServletResponse response)
 			throws IOException, ServletException {
@@ -42,7 +42,7 @@ public class ServletUtility {
 	public static void handleException(Exception e, HttpServletRequest request, HttpServletResponse response)
 			throws IOException, ServletException {
 		e.printStackTrace();
-		log.error(e);
+//		log.error(e);
 		request.setAttribute("exception", e);
 		response.sendRedirect(ORSView.ERROR_CTL);
 	}

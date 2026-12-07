@@ -16,9 +16,9 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/LoginCtl")
 public class LoginCtl extends BaseCtl<UserBean, UserModel> {
-	
+
 	public static final String OP_SIGN_IN = "SignIn";
-	
+
 	@Override
 	public boolean validate(HttpServletRequest request) {
 
@@ -36,6 +36,7 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 
 		return pass;
 	}
+
 	@Override
 	public UserBean populateBean(HttpServletRequest request) {
 		UserBean bean = new UserBean();
@@ -45,43 +46,43 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 
 		return bean;
 	}
-	
+
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		
+
 		String op = request.getParameter("operation");
-		
-		if(op != null) {
+
+		if (op != null) {
 			HttpSession session = request.getSession();
 			session.invalidate();
 			ServletUtility.setSuccessMessage("user logout successfully", request);
 		}
-		
+
 		ServletUtility.forward(getView(), request, response);
-		
+
 	}
-	
+
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
 		String op = request.getParameter("operation");
-		HttpSession session = request.getSession();
 
+		UserModel m = getModel();
+		RoleModel rmodel = new RoleModel();
+		HttpSession session = request.getSession();
 		UserBean bean = populateBean(request);
 
 		if (OP_SIGN_IN.equalsIgnoreCase(op)) {
-			UserModel m = getModel();
+
 			bean = m.authenticate(bean.getLogin(), bean.getPassword());
 
 			if (bean != null) {
 				session.setAttribute("user", bean);
-				RoleModel rmodel = new RoleModel();
+
 				RoleBean rbean = rmodel.findByPk(bean.getRoleId());
-				if (rbean != null) {
-					session.setAttribute("role", rbean.getName());
-				}
+				session.setAttribute("role", rbean.getName());
 				ServletUtility.redirect(ORSView.WELCOME_CTL, request, response);
 				return;
 			} else {
@@ -91,9 +92,9 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 		}
 
 		ServletUtility.forward(getView(), request, response);
-		
+
 	}
-	
+
 	@Override
 	protected String getView() {
 		return ORSView.LOGIN_VIEW;

@@ -2,6 +2,7 @@ package in.co.rays.proj4.controller;
 
 import in.co.rays.proj4.bean.CollegeBean;
 import in.co.rays.proj4.model.CollegeModel;
+import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -49,6 +50,8 @@ public class CollegeCtl extends BaseCtl<CollegeBean, CollegeModel> {
 		bean.setState(request.getParameter("state"));
 		bean.setCity(request.getParameter("city"));
 		bean.setPhoneNo(request.getParameter("phoneNo"));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+
 
 		return bean;
 	}

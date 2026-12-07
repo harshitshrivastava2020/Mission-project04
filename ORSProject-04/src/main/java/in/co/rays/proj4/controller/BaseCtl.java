@@ -114,7 +114,8 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 		} catch (DuplicateRecordException e) {
 			ServletUtility.setErrorMessage("record already exist", request);
 		}
-		
+		bean = populateBean(request);
+		ServletUtility.setBean(bean, request);
 		ServletUtility.forward(getView(), request, response);
 
 	}

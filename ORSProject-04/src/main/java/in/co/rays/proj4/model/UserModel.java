@@ -58,7 +58,6 @@ public class UserModel extends BaseModel<UserBean> {
 
 	@Override
 	public void update(UserBean bean) throws ApplicationException, DuplicateRecordException {
-
 		Connection conn = null;
 
 		UserBean beanExist = findByLogin(bean.getLogin());
@@ -70,7 +69,7 @@ public class UserModel extends BaseModel<UserBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn.prepareStatement("UPDATE " + getTable()
-					+ " SET FIRST_NAME=?,LAST_NAME=?,LOGIN=?,PASSWORD=?,DOB=?,MOBILE_NO=?,ROLE_ID=?,UNSUCCESSFUL_LOGIN=?,GENDER=?,LAST_LOGIN=?,LOCK=?,REGISTERED_IP=?,LAST_LOGIN_IP=?,MODIFIED_BY=?,MODIFIED_DATETIME=? WHERE ID=?");
+					+ " SET FIRST_NAME=?,LAST_NAME=?,LOGIN=?,PASSWORD=?,DOB=?,MOBILE_NO=?,ROLE_ID=?,UNSUCCESSFUL_LOGIN=?,GENDER=?,MODIFIED_BY=?,MODIFIED_DATETIME=? WHERE ID=?");
 			pstmt.setString(1, bean.getFirstName());
 			pstmt.setString(2, bean.getLastName());
 			pstmt.setString(3, bean.getLogin());
@@ -80,16 +79,13 @@ public class UserModel extends BaseModel<UserBean> {
 			pstmt.setLong(7, bean.getRoleId());
 			pstmt.setInt(8, bean.getUnSuccessfulLogin());
 			pstmt.setString(9, bean.getGender());
-			pstmt.setTimestamp(10, bean.getLastLogin());
-			pstmt.setString(11, bean.getLock());
-			pstmt.setString(12, bean.getRegisteredIP());
-			pstmt.setString(13, bean.getLastLoginIP());
-			pstmt.setString(14, bean.getModifiedBy());
-			pstmt.setTimestamp(15, bean.getModifiedDatetime());
-			pstmt.setLong(16, bean.getId());
-			pstmt.executeUpdate();
+			pstmt.setString(10, bean.getModifiedBy());
+			pstmt.setTimestamp(11, bean.getModifiedDatetime());
+			pstmt.setLong(12, bean.getId());
+			int i = pstmt.executeUpdate();
 			conn.commit();
 			pstmt.close();
+			System.out.println("Data updated successfully " + i + " row affected");
 		} catch (Exception e) {
 			JDBCDataSource.trnRollBack(conn);
 			e.printStackTrace();

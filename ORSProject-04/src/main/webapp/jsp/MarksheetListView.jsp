@@ -23,6 +23,9 @@
 	<%@include file="Header.jsp"%>
 	<div align="center">
 
+		<h1>Marksheet List</h1>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.MARKSHEET_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
@@ -41,6 +44,9 @@
 			</table>
 			<table border="1px" width="100%">
 				<tr>
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked = this.checked)">Select
+						all</th>
 					<th>S No.</th>
 					<th>Roll No.</th>
 					<th>Name</th>
@@ -54,6 +60,8 @@
 					MarksheetBean bean = it.next();
 				%>
 				<tr align="center">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<th><%=index++%></th>
 					<th><%=bean.getRollNo()%></th>
 					<th><%=bean.getName()%></th>

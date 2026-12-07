@@ -62,9 +62,7 @@ public class TestUserModel {
 		bean.setLastLogin(new Timestamp(new Date().getTime()));
 		bean.setRegisteredIP("192.168.1.14");
 		bean.setLastLoginIP("192.168.1.14");
-		bean.setCreatedBy("root");
 		bean.setModifiedBy("root");
-		bean.setCreatedDatetime(new Timestamp(new Date().getTime()));
 		bean.setModifiedDatetime(new Timestamp(new Date().getTime()));
 		bean.setRoleId(5);
 		bean.setId(5);

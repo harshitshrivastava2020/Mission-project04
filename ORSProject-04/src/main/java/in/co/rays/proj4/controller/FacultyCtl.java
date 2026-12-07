@@ -1,15 +1,29 @@
 package in.co.rays.proj4.controller;
 
 import java.sql.Date;
+import java.util.List;
 
+import in.co.rays.proj4.bean.CollegeBean;
 import in.co.rays.proj4.bean.FacultyBean;
+import in.co.rays.proj4.model.CollegeModel;
 import in.co.rays.proj4.model.FacultyModel;
+import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 @WebServlet("/ctl/FacultyCtl")
 public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
+
+	@Override
+	public void preload(HttpServletRequest request) {
+		CollegeModel cModel = new CollegeModel();
+
+		List<CollegeBean> collegelist = cModel.search(null, 0, 0);
+
+		request.setAttribute("collegeList", collegelist);
+
+	}
 
 	@Override
 	public boolean validate(HttpServletRequest request) {
@@ -72,6 +86,7 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 		bean.setAddress(request.getParameter("address"));
 		bean.setGender(request.getParameter("gender"));
 		bean.setDob(Date.valueOf(request.getParameter("dob")));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 
 		return bean;
 	}

@@ -26,6 +26,9 @@
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
+		<h1>Course List</h1>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.COURSE_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
@@ -42,6 +45,9 @@
 
 			<table width="100%" border="1">
 				<tr>
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked = this.checked)">Select
+						all</th>
 					<th>S NO.</th>
 					<th>Name</th>
 					<th>Description</th>
@@ -56,6 +62,8 @@
 				%>
 
 				<tr align="center">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
